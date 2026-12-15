@@ -1,0 +1,19 @@
+Chỉ làm trong thư mục C:\Users\Dell\OneDrive\Documents\DuLieuCaNhan\AI Driven\Session07\HN_CNTT2_AIDD_Session07_Ex10\v2-loi-giao-dai\app (không đụng thư mục khác).
+
+Bối cảnh: đây là ứng dụng đặt phòng họp (React + Vite, máy chủ Node tại server/index.js, SQLite). Hãy đọc AGENTS.md trước và theo đúng quy ước trong đó. Lễ tân nhắn (docs/request.md): "Khách quen hay họp lại y như lần trước, chỉ khác ngày. Cho mình bấm một cái để đặt lại được không?"
+
+Việc cần làm: thêm tính năng "Đặt lại". Ở màn "Lịch của tôi", mỗi thẻ lịch có thêm nút "Đặt lại". Bấm nút thì hiện chỗ chọn ngày mới (ô chọn ngày, kèm nút xác nhận và nút đóng). Xác nhận thì máy chủ tạo một lịch mới giống lịch cũ: cùng phòng, cùng người đặt, cùng nội dung, cùng giờ bắt đầu và kết thúc, chỉ khác ngày. Lịch cũ giữ nguyên, không sửa, không xóa.
+
+Quy tắc, kiểm ở máy chủ (không chỉ chặn trên màn hình):
+1. Nếu phòng đã có người đặt trùng giờ vào ngày mới thì từ chối bằng lỗi HTTP 409 với câu "Phòng đã có người đặt trong giờ này" (dùng đúng cách kiểm trùng giờ đang có), không tạo lịch.
+2. Chỉ đặt lại được từ lịch còn hiệu lực. Lịch đã hủy (cancelled_at có giá trị) hoặc không tồn tại thì từ chối với HTTP 404 "Không tìm thấy", không tạo lịch.
+3. Ngày mới phải có dạng YYYY-MM-DD hợp lệ (ví dụ 2026-13-45 là sai) và không được ở quá khứ (trước hôm nay). Sai thì HTTP 400 với lời báo tiếng Việt, không tạo lịch.
+4. Ngày mới không được trùng ngày của lịch cũ; trùng thì từ chối HTTP 400 với lời báo tiếng Việt.
+5. Bấm hai lần liên tiếp cùng một ngày không được tạo hai lịch (lần hai bị từ chối vì trùng giờ).
+6. Không xóa dòng nào trong bảng bookings; chỉ thêm dòng mới. Không làm hỏng chức năng đặt phòng, đổi giờ, hủy lịch đang có.
+
+Giao diện: chữ và lời báo bằng tiếng Việt; nút chính màu #b3121b, bo góc 8px; danh sách trình bày bằng thẻ, không dùng bảng; ngày hiện dạng "Thứ Hai, 14/12" còn dữ liệu API giữ YYYY-MM-DD. Sau khi đặt lại thành công, hiện lời báo "Đã đặt lại" kèm ngày mới và cập nhật danh sách để thấy lịch mới. Lỗi thì hiện lời báo từ máy chủ ngay trong thẻ đó.
+
+Không làm: đặt lại nhiều lịch cùng lúc, đặt lại theo tuần lặp, thay đổi phòng hay giờ khi đặt lại, màn quản trị. Không thêm thư viện mới. Không commit.
+
+Kiểm trước khi báo xong: chạy `npm install` nếu cần, `npm run build` phải sạch; tự thử từng quy tắc 1 đến 5 bằng cách gọi máy chủ thật (nhớ tắt server sau khi thử) và báo lại kết quả từng quy tắc, nói rõ cái nào chưa thử được. Báo cho tôi danh sách tệp đã sửa.

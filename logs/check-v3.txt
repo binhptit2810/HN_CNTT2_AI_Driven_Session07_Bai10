@@ -1,0 +1,11 @@
+﻿ĐẠT       | T1 | Đặt lại bình thường | HTTP 201; lịch mới=1; lịch gốc còn=true
+ĐẠT       | T2 | Trùng giờ | HTTP 409 "Phòng đã có người đặt trong giờ này"; số lịch không tăng=true
+ĐẠT       | T3 | Lịch gốc đã hủy (gọi máy chủ) | HTTP 404 "Không tìm thấy"; số lịch không tăng=true
+ĐẠT       | T4 | Ngày đã qua | HTTP 400 "Không thể đặt lại vào ngày đã qua"; số lịch không tăng=true
+ĐẠT       | T5 | Cùng ngày với lịch gốc | HTTP 400 "Vui lòng chọn ngày khác với lịch gốc"; số lịch không tăng=true
+ĐẠT       | T6 | Ngày rỗng / "abc" / "2026-13-45" | rỗng=400, abc=400, 2026-13-45=400; không tạo thêm=true
+ĐẠT       | T7 | Lịch gốc không tồn tại (#99999) | HTTP 404 "Không tìm thấy"; số lịch không tăng=true
+ĐẠT       | T8 | Bấm hai lần cùng ngày | kết quả=[201, 409]; số lịch ngày đó=1
+ĐẠT       | T9 | Chức năng cũ (đổi giờ + hủy) | reschedule=200, cancel=200
+
+Tổng (v3): 9/9 đạt
